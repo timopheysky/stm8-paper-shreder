@@ -1,0 +1,30 @@
+{
+    "version": 1,
+    "beforeBuildTasks": [],
+    "afterBuildTasks": [
+        {
+            "name": "Memory usage",
+            "disable": false,
+            "abortAfterFailed": false,
+            "command": "C:\\Users\\timop\\Desktop\\Development\\python\\stm8_memory_usage.py -o ${ExecutableName}.sm8 -m stm8s103f3"
+        }
+    ],
+    "global": {
+        "model": "large-0",
+        "output-debug-info": "enable",
+        "output-list-file": true,
+        "verbose": true
+    },
+    "c/cpp-compiler": {
+        "c99-mode": true,
+        "optimization": "size",
+        "split-functions": true,
+        "warnings": "all"
+    },
+    "asm-compiler": {},
+    "linker": {
+        "output-format": "elf",
+        "auto-include-stdc-libraries": true,
+        "crts-initialize": "crtsi"
+    }
+}

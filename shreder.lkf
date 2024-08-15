@@ -1,0 +1,62 @@
+##
+##	link command file for STM8S103F3
+##	Copyright (c) 2008 by COSMIC Software
+##
+
+##############
+# defines
+##############
+
++def RAM_ADDR=0x00
++def RAM_SIZE=0x400
++def SP_VALUE=0x3FF  # stack top pointer value
+
++def ROM_ADDR=0x8000
++def ROM_SIZE=0x2000
+
++def EPROM_ADDR=0x4000
++def EPROM_SIZE=640
+
+##############
+# sections
+##############
+
+# vectors start address
++seg .vector -b ROM_ADDR -m ROM_SIZE -n .vector -k
++seg .const  -a .vector -n .const		# constants follow vectors
++seg .text   -a .const -n .text			# code follow constants
+
+# internal eeprom
++seg .eeprom -b EPROM_ADDR -m EPROM_SIZE
+
+# internal ram
++seg .bsct   -b RAM_ADDR -m RAM_SIZE -n .bsct
++seg .ubsct  -a .bsct -n .ubsct
++seg .bit    -a .ubsct -n .bit -id
++seg .data   -a .bit -n .data
++seg .bss    -a .data -n .bss
+
+###########
+# objects
+###########
+
+## C runtime startup
+crtsi0.sm8
+
+## application files
+$<objs:**/*>
+
+## C libraries
+#$<libs:**/libfs*.sm8>
+$<libs:**/libis*.sm8>
+$<libs:**/libm*.sm8>
+
+## vectors
+$<objs:**/vector.o>
+
+###########
+# symbols
+###########
++def __endzp=@.ubsct    # end of zero page
++def __memory=@.bss     # symbol used by library
++def __stack=SP_VALUE   # stack pointer initial value
