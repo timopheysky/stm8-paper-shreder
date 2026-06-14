@@ -13,3 +13,6 @@
 # eide template
 *.ept
 *.eide-template
+
+# STM8S Standard Peripheral Library
+/Drivers/STM8S_StdPeriph_Driver/
