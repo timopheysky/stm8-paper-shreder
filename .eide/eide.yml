@@ -1,0 +1,144 @@
+version: "4.1"
+name: Shreder
+type: C51
+deviceName: null
+packDir: null
+srcDirs:
+  - src
+  - hw_driver
+  - fsm
+virtualFolder:
+  name: <virtual_root>
+  files:
+    - path: shreder.lkf
+  folders:
+    - name: spl
+      files:
+        - path: Drivers/STM8S_StdPeriph_Driver/src/stm8s_adc1.c
+        - path: Drivers/STM8S_StdPeriph_Driver/src/stm8s_adc2.c
+        - path: Drivers/STM8S_StdPeriph_Driver/src/stm8s_awu.c
+        - path: Drivers/STM8S_StdPeriph_Driver/src/stm8s_beep.c
+        - path: Drivers/STM8S_StdPeriph_Driver/src/stm8s_can.c
+        - path: Drivers/STM8S_StdPeriph_Driver/src/stm8s_clk.c
+        - path: Drivers/STM8S_StdPeriph_Driver/src/stm8s_exti.c
+        - path: Drivers/STM8S_StdPeriph_Driver/src/stm8s_flash.c
+        - path: Drivers/STM8S_StdPeriph_Driver/src/stm8s_gpio.c
+        - path: Drivers/STM8S_StdPeriph_Driver/src/stm8s_i2c.c
+        - path: Drivers/STM8S_StdPeriph_Driver/src/stm8s_itc.c
+        - path: Drivers/STM8S_StdPeriph_Driver/src/stm8s_iwdg.c
+        - path: Drivers/STM8S_StdPeriph_Driver/src/stm8s_rst.c
+        - path: Drivers/STM8S_StdPeriph_Driver/src/stm8s_spi.c
+        - path: Drivers/STM8S_StdPeriph_Driver/src/stm8s_tim1.c
+        - path: Drivers/STM8S_StdPeriph_Driver/src/stm8s_tim2.c
+        - path: Drivers/STM8S_StdPeriph_Driver/src/stm8s_tim3.c
+        - path: Drivers/STM8S_StdPeriph_Driver/src/stm8s_tim4.c
+        - path: Drivers/STM8S_StdPeriph_Driver/src/stm8s_tim5.c
+        - path: Drivers/STM8S_StdPeriph_Driver/src/stm8s_tim6.c
+        - path: Drivers/STM8S_StdPeriph_Driver/src/stm8s_uart1.c
+        - path: Drivers/STM8S_StdPeriph_Driver/src/stm8s_uart2.c
+        - path: Drivers/STM8S_StdPeriph_Driver/src/stm8s_uart3.c
+        - path: Drivers/STM8S_StdPeriph_Driver/src/stm8s_uart4.c
+        - path: Drivers/STM8S_StdPeriph_Driver/src/stm8s_wwdg.c
+      folders: []
+    - name: systick
+      files:
+        - path: Drivers/Systick/systick.c
+      folders: []
+dependenceList: []
+outDir: build
+miscInfo:
+  uid: b57545d6a92cc9450af4e4121799bfff
+targets:
+  Debug:
+    cppPreprocessAttrs:
+      defineList:
+        - STM8S103
+      incList:
+        - Drivers/STM8S_StdPeriph_Driver/inc
+        - Drivers/Systick
+        - hw_driver
+        - fsm
+      libList: []
+    excludeList:
+      - STM8S_StdPeriph_Driver/src/stm8s_adc2.c
+      - STM8S_StdPeriph_Driver/src/stm8s_awu.c
+      - STM8S_StdPeriph_Driver/src/stm8s_beep.c
+      - STM8S_StdPeriph_Driver/src/stm8s_can.c
+      - STM8S_StdPeriph_Driver/src/stm8s_exti.c
+      - STM8S_StdPeriph_Driver/src/stm8s_flash.c
+      - STM8S_StdPeriph_Driver/src/stm8s_i2c.c
+      - STM8S_StdPeriph_Driver/src/stm8s_itc.c
+      - STM8S_StdPeriph_Driver/src/stm8s_iwdg.c
+      - STM8S_StdPeriph_Driver/src/stm8s_rst.c
+      - STM8S_StdPeriph_Driver/src/stm8s_spi.c
+      - STM8S_StdPeriph_Driver/src/stm8s_tim1.c
+      - STM8S_StdPeriph_Driver/src/stm8s_tim2.c
+      - STM8S_StdPeriph_Driver/src/stm8s_tim3.c
+      - STM8S_StdPeriph_Driver/src/stm8s_tim4.c
+      - STM8S_StdPeriph_Driver/src/stm8s_tim5.c
+      - STM8S_StdPeriph_Driver/src/stm8s_tim6.c
+      - STM8S_StdPeriph_Driver/src/stm8s_uart2.c
+      - STM8S_StdPeriph_Driver/src/stm8s_uart3.c
+      - STM8S_StdPeriph_Driver/src/stm8s_uart4.c
+      - STM8S_StdPeriph_Driver/src/stm8s_wwdg.c
+      - <virtual_root>/spl/stm8s_adc2.c
+      - <virtual_root>/spl/stm8s_awu.c
+      - <virtual_root>/spl/stm8s_beep.c
+      - <virtual_root>/spl/stm8s_can.c
+      - <virtual_root>/spl/stm8s_exti.c
+      - <virtual_root>/spl/stm8s_flash.c
+      - <virtual_root>/spl/stm8s_i2c.c
+      - <virtual_root>/spl/stm8s_itc.c
+      - <virtual_root>/spl/stm8s_iwdg.c
+      - <virtual_root>/spl/stm8s_rst.c
+      - <virtual_root>/spl/stm8s_spi.c
+      - <virtual_root>/spl/stm8s_tim1.c
+      - <virtual_root>/spl/stm8s_tim2.c
+      - <virtual_root>/spl/stm8s_tim3.c
+      - <virtual_root>/spl/stm8s_tim4.c
+      - <virtual_root>/spl/stm8s_tim5.c
+      - <virtual_root>/spl/stm8s_tim6.c
+      - <virtual_root>/spl/stm8s_uart2.c
+      - <virtual_root>/spl/stm8s_uart3.c
+      - <virtual_root>/spl/stm8s_uart4.c
+      - <virtual_root>/spl/stm8s_wwdg.c
+    settings:
+      debugger: unknown
+    toolchain: COSMIC_STM8
+    toolchainConfigMap:
+      COSMIC_STM8:
+        linkerScript: shreder.lkf
+        options:
+          version: 1
+          afterBuildTasks:
+            - name: Memory usage
+              abortAfterFailed: false
+              command: C:\Users\timop\Desktop\Development\python\stm8_memory_usage.py -o ${ExecutableName}.sm8 -m stm8s103f3
+              disable: false
+          asm-compiler: {}
+          beforeBuildTasks: []
+          c/cpp-compiler:
+            c99-mode: true
+            optimization: size
+            split-functions: true
+            warnings: all
+          global:
+            model: large-0
+            output-debug-info: enable
+            output-list-file: true
+            verbose: true
+          linker:
+            auto-include-stdc-libraries: true
+            crts-initialize: crtsi
+            output-format: elf
+    uploadConfigMap:
+      Custom:
+        bin: ""
+        commandLine: ""
+        eraseChipCommand: ""
+      STVP:
+        deviceName: STM8S103F3
+        bin: ""
+        eepromFile: "null"
+        optionByteFile: "null"
+    uploader: STVP

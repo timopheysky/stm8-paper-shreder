@@ -20,15 +20,15 @@
  @}
  */
 
-void SysTick_Init(void);
-uint32_t SysTick_GetTicks(void);
+void systick_init(void);
+uint32_t systick_get_ticks(void);
 
 //ticks per us - arduino styled function
 #define cyclesPerMicrosecond()		(F_CPU / 1000000ul)
-#define millis()					(SysTick_GetTicks() / (F_CPU / 1000))
-#define micros()					(SysTick_GetTicks() / (F_CPU / 1000000ul))
+#define millis()					(systick_get_ticks() / (F_CPU / 1000))
+#define micros()					(systick_get_ticks() / (F_CPU / 1000000ul))
 
-void SysTick_Delay_ms(uint32_t ms);
-void SysTick_Delay_us(uint32_t us);
+void systick_delay_ms(uint32_t ms);
+void systick_delay_us(uint32_t us);
 
 #endif

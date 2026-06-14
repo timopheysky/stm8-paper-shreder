@@ -1,3 +1,4 @@
+#include <stm8s.h>
 #include "systick.h" //we use tim4 as systick
 
 volatile uint32_t systickovf_counter = 0; /**>Systick overflow counter global variable*/
@@ -7,9 +8,9 @@ volatile uint32_t systickovf_counter = 0; /**>Systick overflow counter global va
  * @param  None
  * @retval None
  */
-INTERRUPT_HANDLER(TIM4_UPD_OVF_IRQHandler, 23)
+@interrupt void TIM4_UPD_OVF_IRQHandler(void)
 {
-    TIMx->SR1 &= ~(1 << 0);      // TIM4_SR_UIF=0;							//clear the flag
+    TIMx->SR1 &= (uint8_t)~(uint8_t)(1u << 0); // TIM4_SR_UIF=0;							//clear the flag
     systickovf_counter += 0x100; // increment systick overflow counter - 8bit timer counter
 }
 
@@ -20,14 +21,14 @@ INTERRUPT_HANDLER(TIM4_UPD_OVF_IRQHandler, 23)
  * @brief Initialize the timer
  * @param None
  */
-void SysTick_Init(void)
+void systick_init(void)
 {
     // enable the clock to peripheral
     // needs to be changed if TIM6 is used
     CLK->PCKENR1 |= CLK_PCKENR1_TIM4; //'1'=clock enabled, '0'=clock disabled
 
     // stop the timer
-    TIMx->CR1 &= ~(1 << 0); // stop the timer
+    TIMx->CR1 &= (uint8_t)~(uint8_t)(1u << 0); // stop the timer
 
     // set up the timer
     TIMx->CR1 = (1 << 7) | //'1'->enable auto reload buffer
@@ -45,7 +46,7 @@ void SysTick_Init(void)
     TIMx->CNTR = 0;              // TIMx->CNTRL = 0;			//reset the counter
     TIMx->ARR  = 0xff;           // load up the auto reload register - 0xff -> each cycle is 0x100
 
-    TIMx->SR1 &= ~(1 << 0); // clear UIF
+    TIMx->SR1 &= (uint8_t)~(uint8_t)(1u << 0); // clear UIF
     TIMx->IER |= (1 << 0);  //'1'->enable overflow interrupt, '0'->disable interrupt
 
     // re-enable the counter
@@ -57,7 +58,7 @@ void SysTick_Init(void)
  * @param  none
  * @return Timer ticks
  */
-uint32_t SysTick_GetTicks(void)
+uint32_t systick_get_ticks(void)
 {
     uint32_t m;
     uint8_t f;
@@ -75,22 +76,22 @@ uint32_t SysTick_GetTicks(void)
  * @brief Delay ms using SysTick ticks()
  * @param[in] ms
  */
-void SysTick_Delay_ms(uint32_t ms)
+void systick_delay_ms(uint32_t ms)
 {
-    uint32_t start_time = SysTick_GetTicks();
+    uint32_t start_time = systick_get_ticks();
 
     ms *= (F_CPU / 1000);                                  // convert ms to ticks
-    while (SysTick_GetTicks() - start_time < ms) continue; // wait for timer to expire
+    while (systick_get_ticks() - start_time < ms) continue; // wait for timer to expire
 }
 
 /**
  * @brief Delay using SysTick ticks()
  * @param[in] us
  */
-void SysTick_Delay_us(uint32_t us)
+void systick_delay_us(uint32_t us)
 {
-    uint32_t start_time = SysTick_GetTicks();
+    uint32_t start_time = systick_get_ticks();
 
     us *= (F_CPU / 1000000ul);                             // convert ms to ticks
-    while (SysTick_GetTicks() - start_time < us) continue; // wait for timer to expire
+    while (systick_get_ticks() - start_time < us) continue; // wait for timer to expire
 }
