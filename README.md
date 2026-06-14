@@ -1,4 +1,4 @@
-# stm8-paper-shreder
+# stm8-paper-shredder
 
 Firmware for a paper shredder based on the STM8S103F3 microcontroller.
 
